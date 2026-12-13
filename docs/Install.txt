@@ -1,0 +1,13 @@
+Interlingo 0.2.0
+SortexNetwork
+Apple silicon and macOS 26 or later
+
+1. Drag Interlingo into Applications and open it.
+2. In Settings → Models, check the assets for your languages. The optional Whisper Small recognition model downloads separately.
+3. Select an app, system audio or a microphone, pick a language direction and press Start. Approve the audio permission requested by macOS.
+4. Use the subtitles toolbar button for the floating overlay, or Conversation for Mandarin reply suggestions.
+
+Get permission from everyone whose speech you capture. Audio and text are processed on your Mac. Stop clears the transcript. Review translations and suggestions before relying on them.
+
+https://interlingo.sortexnetwork.com
+https://github.com/niclasrz/Interlingo/releases

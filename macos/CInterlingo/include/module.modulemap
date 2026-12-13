@@ -1,0 +1,4 @@
+module CInterlingo {
+    header "Interlingo.h"
+    export *
+}

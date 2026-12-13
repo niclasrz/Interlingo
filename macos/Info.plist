@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleIdentifier</key><string>net.sortexnetwork.interlingo</string>
+<key>CFBundleDisplayName</key><string>Interlingo</string>
+<key>CFBundleName</key><string>Interlingo</string>
+<key>CFBundleExecutable</key><string>Interlingo</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleIconName</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHumanReadableCopyright</key><string>© 2026 SortexNetwork</string>
+<key>NSMicrophoneUsageDescription</key><string>Interlingo transcribes your microphone locally when you start microphone translation.</string>
+<key>NSAudioCaptureUsageDescription</key><string>Interlingo needs audio from your selected app or system to translate speech locally.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Interlingo uses on-device speech recognition for subtitles.</string>
+</dict></plist>

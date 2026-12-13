@@ -1,0 +1,56 @@
+{
+  "period_ms": 5320,
+  "onset_ms": 6.56,
+  "end_ms": 3659.77,
+  "first_partial_ms": {
+    "count": 340,
+    "p50": 910.44,
+    "p95": 933.44,
+    "max": 1130.44
+  },
+  "final_asr_after_endpoint_ms": {
+    "count": 340,
+    "p50": 569.23,
+    "p95": 586.23,
+    "max": 710.23
+  },
+  "final_subtitle_after_endpoint_ms": {
+    "count": 340,
+    "p50": 941.23,
+    "p95": 1435.23,
+    "max": 2361.23
+  },
+  "translation_ms": {
+    "count": 340,
+    "p50": 358,
+    "p95": 775,
+    "max": 1197
+  },
+  "early_ms": {
+    "count": 30,
+    "p50": 940.23,
+    "p95": 1027.23,
+    "max": 1111.23
+  },
+  "late_ms": {
+    "count": 30,
+    "p50": 942.23,
+    "p95": 962.23,
+    "max": 969.23
+  },
+  "character_edits": 0,
+  "reference_characters": 5100,
+  "sampled_cpu_percent": {
+    "count": 91,
+    "p50": 4.0,
+    "p95": 11.8,
+    "max": 13.7
+  },
+  "sampled_rss_mib": {
+    "count": 91,
+    "p50": 19.67,
+    "p95": 22.72,
+    "max": 25.64
+  },
+  "summary": "finals 340 ms 1808800 dropped 0 mean push ns 2484 peak ns 618166"
+}

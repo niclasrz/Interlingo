@@ -1,0 +1,13 @@
+[package]
+name = "interlingo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+crossbeam-queue = "0.3.14"
+earshot = "2.0.0"
