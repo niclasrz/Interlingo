@@ -6,9 +6,11 @@ export MACOSX_DEPLOYMENT_TARGET=26.0
 separator=$'\x1f'
 if [[ ${CARGO_ENCODED_RUSTFLAGS+x} ]]; then
     flags=$CARGO_ENCODED_RUSTFLAGS
-else
+elif [[ -n ${RUSTFLAGS:-} ]]; then
     read -r -a rustflags <<< "${RUSTFLAGS:-}"
     flags=$(IFS="$separator"; printf '%s' "${rustflags[*]}")
+else
+    flags=
 fi
 cargo_registry="${CARGO_HOME:-$HOME/.cargo}/registry/src"
 CARGO_ENCODED_RUSTFLAGS="${flags:+$flags$separator}--remap-path-prefix=$PWD=.$separator--remap-path-prefix=$cargo_registry=/cargo/registry" \
