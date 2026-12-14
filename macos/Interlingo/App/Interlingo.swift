@@ -29,6 +29,14 @@ private let mainWindowID = "main-v2"
     }
     .defaultSize(width: 1080, height: 720)
     .windowResizability(.contentSize)
+    #if APP_STORE
+    .commands {
+      CommandGroup(after: .help) {
+        Link(tr("Privacy Policy", "Datenschutzerklärung"),
+             destination: URL(string: "https://interlingo.sortexnetwork.com/privacy/")!)
+      }
+    }
+    #endif
     Settings { PreferencesView(model: delegate.conversation).tint(.indigo) }
     MenuBarExtra {
       MenuCommands(model: delegate.conversation)

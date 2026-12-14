@@ -2,16 +2,31 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export MACOSX_DEPLOYMENT_TARGET=26.0
-scripts/native.sh
-swift build -c release --arch arm64 -Xswiftc -strict-concurrency=complete \
-    -Xswiftc -file-prefix-map -Xswiftc "$PWD=."
-bin="$(swift build -c release --arch arm64 --show-bin-path)"
 app=dist/Interlingo.app
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" .local/Interlingo.iconset
-res="$app/Contents/Resources"
+entitlements=macos/Interlingo.entitlements
+swift_flags=(-Xswiftc -strict-concurrency=complete -Xswiftc -file-prefix-map -Xswiftc "$PWD=.")
+case "${1:-}" in
+    '') ;;
+    --app-store)
+        app=dist/app-store/Interlingo.app
+        entitlements=macos/Interlingo-AppStore.entitlements
+        swift_flags+=(-Xswiftc -DAPP_STORE)
+        ;;
+    *) echo "Usage: $0 [--app-store]" >&2; exit 2 ;;
+esac
+scripts/native.sh
+swift build -c release --arch arm64 "${swift_flags[@]}"
+bin="$(swift build -c release --arch arm64 --show-bin-path)"
+mkdir -p "$(dirname "$app")" .local/Interlingo.iconset
+staging=$(mktemp -d "$(dirname "$app")/.build.XXXXXX")
+trap 'rm -rf "$staging"' EXIT
+bundle="$staging/Interlingo.app"
+res="$bundle/Contents/Resources"
+mkdir -p "$bundle/Contents/MacOS" "$res"
 catalog=macos/Interlingo/Resources/Assets.xcassets
-cp "$bin/Interlingo" "$app/Contents/MacOS/"
-cp macos/Info.plist "$app/Contents/"
+cp "$bin/Interlingo" "$bundle/Contents/MacOS/"
+cp macos/Info.plist "$bundle/Contents/"
+cp macos/PrivacyInfo.xcprivacy "$res/"
 cp models/manifests/small.json "$res/"
 cat LICENSE THIRD_PARTY_NOTICES.md docs/licenses/*.txt > "$res/THIRD_PARTY_NOTICES.txt"
 # Compile the primary AppIcon for macOS and provide a full-resolution ICNS
@@ -28,19 +43,24 @@ for size in 16 32 128 256 512; do
     done
 done
 iconutil -c icns .local/Interlingo.iconset -o "$res/AppIcon.icns"
-# Remove the obsolete resource when rebuilding an existing bundle.
-rm -f "$res/Interlingo.icns"
 identity="${SIGN_IDENTITY:-}"
 if [[ -z "$identity" ]]; then
     identity=$(security find-identity -v -p codesigning | awk '/Developer ID Application/ && !found {print $2;found=1}')
 fi
-if [[ -z "$identity" ]]; then identity=-; fi
-codesign --force --options runtime --entitlements macos/Interlingo.entitlements --sign "$identity" "$app"
-# Mark the bundle itself as updated for Finder when rebuilding in place.
-touch "$app"
-codesign --verify --strict --deep --verbose=2 "$app"
-file "$app/Contents/MacOS/Interlingo"
-otool -L "$app/Contents/MacOS/Interlingo" > .local/dependencies.txt
+signing_time=--timestamp
+if [[ -z "$identity" || "$identity" == - ]]; then
+    identity=-
+    signing_time=--timestamp=none
+fi
+codesign --force --options runtime "$signing_time" --entitlements "$entitlements" --sign "$identity" "$bundle"
+codesign --verify --strict --deep --verbose=2 "$bundle"
+file "$bundle/Contents/MacOS/Interlingo"
+otool -L "$bundle/Contents/MacOS/Interlingo" > .local/dependencies.txt
 if tail -n +2 .local/dependencies.txt | grep -vE '^[[:space:]]+(/System/|/usr/lib/)'; then
     echo 'Unbundled runtime dependency found' >&2;exit 1
+fi
+if [[ -e "$app" ]]; then mv "$app" "$staging/previous.app"; fi
+if ! mv "$bundle" "$app"; then
+    if [[ -e "$staging/previous.app" ]]; then mv "$staging/previous.app" "$app"; fi
+    exit 1
 fi

@@ -19,7 +19,7 @@ Speech recognition and translation support **English, German and Mandarin Chines
 
 ## Install
 
-Interlingo requires an **Apple silicon Mac with macOS 26 or later**. On the [Releases page](https://github.com/niclasrz/Interlingo/releases), open the ARM64 DMG and drag **Interlingo** to **Applications**.
+Interlingo requires an **Apple silicon Mac with macOS 26 or later**. Open the notarized ARM64 DMG from [Interlingo 0.2.0](https://github.com/niclasrz/Interlingo/releases/tag/v0.2.0) and drag **Interlingo** to **Applications**. The release includes a SHA-256 checksum file.
 
 Open **Settings → Models** to check your speech and translation assets. Apple manages its language downloads. The optional multilingual Whisper Small model is a separate 190 MB download. Start capture and grant the relevant macOS permission when prompted. Enable the floating overlay with the subtitles toolbar button.
 

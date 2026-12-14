@@ -15,6 +15,20 @@ The build verifies the upstream source archive and uses static ggml libraries wi
 
 The disk image script verifies the signed app and image, mounts the result read-only, compares executables and checks the Applications link. The --existing flag repackages an already verified dist/Interlingo.app. Installing the built app only requires copying it into Applications. See [the disk image instructions](Install.txt). No notarization submission, remote publication or update service is part of the scripts.
 
+## Distribution
+
+### Developer ID
+
+Build and package with a Developer ID Application identity. Submit the signed DMG with [notarytool](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow) using a Keychain profile configured for your team. Check the Apple submission log, staple and validate the DMG, and run Gatekeeper assessments on both the image and its mounted app. Regenerate `SHA256SUMS` after stapling because stapling changes the image bytes.
+
+### Mac App Store
+
+`scripts/build.sh --app-store` writes a local sandboxed candidate to `dist/app-store/Interlingo.app`. It uses the production bundle ID, microphone and Core Audio access, and an outbound connection entitlement for the optional model download. It includes a privacy manifest and a Privacy Policy link in the Help menu.
+
+For a submission, obtain a Mac App Store Connect provisioning profile for the explicit bundle ID `net.sortexnetwork.interlingo` and install the Apple Distribution application and Mac Installer Distribution identities with their private keys. Copy the sandboxed bundle to a staging directory and place the profile at `Contents/embedded.provisionprofile`. Use a copy of `macos/Interlingo-AppStore.entitlements` with the profile's `com.apple.application-identifier` and `com.apple.developer.team-identifier` values. Sign the staged app with the profile's Apple Distribution identity, a secure timestamp and Hardened Runtime. Use `productbuild --component <app> /Applications --sign <installer-identity> <output.pkg>`, then check the package signature with `pkgutil --check-signature`. See [Apple's packaging instructions](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution) and [provisioning profile setup](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile).
+
+Before submission, validate the package in App Store Connect and use a provisioned test build to check selected-app and whole-system audio, microphone, two-way capture, shortcuts and the model download inside App Sandbox. Complete App Store Connect metadata, including App Privacy and the [privacy policy URL](https://interlingo.sortexnetwork.com/privacy/).
+
 ## Tests
 
 ```sh
