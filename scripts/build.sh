@@ -26,6 +26,9 @@ mkdir -p "$bundle/Contents/MacOS" "$res"
 catalog=macos/Interlingo/Resources/Assets.xcassets
 cp "$bin/Interlingo" "$bundle/Contents/MacOS/"
 cp macos/Info.plist "$bundle/Contents/"
+if [[ "${1:-}" == --app-store ]]; then
+    plutil -insert LSApplicationCategoryType -string public.app-category.productivity "$bundle/Contents/Info.plist"
+fi
 cp macos/PrivacyInfo.xcprivacy "$res/"
 cp models/manifests/small.json "$res/"
 cat LICENSE THIRD_PARTY_NOTICES.md docs/licenses/*.txt > "$res/THIRD_PARTY_NOTICES.txt"
